@@ -55,6 +55,28 @@ const pages = {
 		</sdpi-select></sdpi-item>`,
 };
 
+pages["dial-status"] = `
+		<sdpi-item label="Vista iniziale"><sdpi-select setting="view" default="progress">
+			<option value="progress">Avanzamento</option>
+			<option value="temps">Temperature</option>
+			<option value="ams">AMS</option>
+			<option value="job">Lavoro e strato</option>
+		</sdpi-select></sdpi-item>
+		<p class="hint">Gira la manopola o tocca il display per cambiare vista, premi per aggiornare i dati.</p>`;
+pages["dial-temperature"] = `
+		<sdpi-item label="Elemento"><sdpi-select setting="sensor" default="nozzle">
+			<option value="nozzle">Ugello (max 300°)</option>
+			<option value="bed">Piatto (max 110°)</option>
+		</sdpi-select></sdpi-item>
+		<p class="hint">Gira per scegliere l'obiettivo (±5°, oppure ±1° girando con la manopola premuta), poi premi o tocca il display per applicarlo. Senza conferma la scelta si annulla dopo 6 secondi. Portare l'obiettivo a 0 spegne il riscaldamento.</p>`;
+pages["dial-fan"] = `
+		<sdpi-item label="Ventola"><sdpi-select setting="fan" default="part">
+			<option value="part">Raffreddamento pezzo</option>
+			<option value="aux">Ausiliaria</option>
+			<option value="chamber">Camera</option>
+		</sdpi-select></sdpi-item>
+		<p class="hint">Gira per scegliere la velocità a passi del 10%, poi premi o tocca il display per applicarla. Durante una stampa il G-code del lavoro può reimpostare la ventola.</p>`;
+
 const html = (body) => `<!doctype html>
 <html lang="it">
 	<head>

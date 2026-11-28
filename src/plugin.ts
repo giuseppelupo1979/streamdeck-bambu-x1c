@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import streamDeck from "@elgato/streamdeck";
 import { printer, type Connection } from "./printer.js";
+import { DialFan, DialSpeed, DialStatus, DialTemperature } from "./actions/dials.js";
 import { Alerts, AmsSlot, ChamberLight, PauseResume, PrintSpeed, PrintStatus, StopPrint, Temperature } from "./actions/index.js";
 
 type Globals = Connection & { notify?: boolean };
@@ -8,7 +9,7 @@ let globals: Globals = {};
 
 streamDeck.logger.setLevel("info");
 
-for (const a of [new PrintStatus(), new Temperature(), new AmsSlot(), new ChamberLight(), new PauseResume(), new StopPrint(), new PrintSpeed(), new Alerts()]) {
+for (const a of [new PrintStatus(), new Temperature(), new AmsSlot(), new ChamberLight(), new PauseResume(), new StopPrint(), new PrintSpeed(), new Alerts(), new DialStatus(), new DialSpeed(), new DialTemperature(), new DialFan()]) {
 	streamDeck.actions.registerAction(a);
 }
 

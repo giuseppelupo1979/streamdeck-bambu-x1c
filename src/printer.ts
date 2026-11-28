@@ -167,6 +167,11 @@ class BambuPrinter extends EventEmitter {
 		return this.command("print", { command: "print_speed", param: String(level) });
 	}
 
+	/** Invia una riga G-code (temperature, ventole). */
+	gcode(line: string) {
+		return this.command("print", { command: "gcode_line", param: `${line} \n` });
+	}
+
 	get chamberLightOn(): boolean | undefined {
 		const lights = this.print.lights_report as AnyObj[] | undefined;
 		const l = lights?.find((x) => x.node === "chamber_light");

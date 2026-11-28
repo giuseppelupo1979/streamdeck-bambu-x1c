@@ -2,6 +2,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { printer } from "../src/printer.js";
 import * as A from "../src/actions/index.js";
+import * as M from "../src/actions/dials.js";
 import { linkKey, svg, text, C } from "../src/render.js";
 
 const p: any = printer;
@@ -78,6 +79,23 @@ grid.forEach((row, r) => row.forEach((s, c) => {
 	body += `<svg x="${x}" y="${y}" width="${K}" height="${K}" viewBox="0 0 144 144"><clipPath id="c${r}${c}"><rect width="144" height="144" rx="22"/></clipPath><g clip-path="url(#c${r}${c})">${inner(s)}</g></svg>`;
 }));
 writeFileSync("docs/img/layout.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="${W + 40}" height="${H + 40}" viewBox="0 0 ${W + 40} ${H + 40}">${body}</svg>`);
+
+// Display delle manopole (Stream Deck +)
+const dials: Record<string, string> = {};
+const dl = (name: string, act: any, settings: any = {}, pending?: number, patch: any = {}) => { set(patch); dials[name] = act.draw({ settings, pending }); };
+const ds = new M.DialStatus(), dsp = new M.DialSpeed(), dt = new M.DialTemperature(), df = new M.DialFan();
+dl("stato-avanzamento", ds, { view: "progress" });
+dl("stato-temperature", ds, { view: "temps" });
+dl("stato-ams", ds, { view: "ams" });
+dl("stato-lavoro", ds, { view: "job" });
+dl("velocita", dsp, {});
+dl("velocita-scelta", dsp, {}, 3);
+dl("temperatura-ugello", dt, { sensor: "nozzle" });
+dl("temperatura-piatto-scelta", dt, { sensor: "bed" }, 70);
+dl("ventola-pezzo", df, { fan: "part" }, undefined, { cooling_fan_speed: "12" });
+dl("ventola-camera-scelta", df, { fan: "chamber" }, 60, { big_fan2_speed: "3" });
+mkdirSync("docs/img/manopole", { recursive: true });
+for (const [n, s] of Object.entries(dials)) writeFileSync(`docs/img/manopole/${n}.svg`, s);
 
 // Icona della cartella su una pagina principale
 writeFileSync("docs/img/tasti/indietro.svg", back);

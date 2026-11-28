@@ -12,6 +12,10 @@ glyph = {
  "speed": f'<rect x="24" y="92" width="18" height="24" rx="4" fill="{W}"/><rect x="52" y="72" width="18" height="44" rx="4" fill="{W}"/><rect x="80" y="52" width="18" height="64" rx="4" fill="{W}"/><rect x="108" y="30" width="18" height="86" rx="4" fill="{W}" fill-opacity="0.4"/>',
  "alerts": f'<path d="M72 22 L124 112 L20 112 Z" fill="none" stroke="{W}" stroke-width="10" stroke-linejoin="round"/><path d="M72 56 v28" stroke="{W}" stroke-width="10" stroke-linecap="round"/><circle cx="72" cy="98" r="6" fill="{W}"/>',
 }
+glyph["dial-status"] = glyph["status"]
+glyph["dial-speed"] = glyph["speed"]
+glyph["dial-temperature"] = glyph["temperature"]
+glyph["dial-fan"] = f'<circle cx="72" cy="72" r="54" fill="none" stroke="{W}" stroke-width="10"/>' + "".join(f'<path d="M72 72 C 84 44, 104 44, 100 66 Z" fill="{W}" transform="rotate({a} 72 72)"/>' for a in (0, 120, 240))
 def svg(body, bg=None):
     r = f'<rect width="144" height="144" rx="0" fill="{bg}"/>' if bg else ""
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">{r}{body}</svg>'

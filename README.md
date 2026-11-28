@@ -19,6 +19,7 @@ Comunica direttamente con la stampante in rete locale, senza passare dal cloud.
 - [Installazione](#installazione)
 - [Configurazione](#configurazione)
 - [I tasti, uno per uno](#i-tasti-uno-per-uno)
+- [Le manopole (Stream Deck +)](#le-manopole-stream-deck-)
 - [Stati di connessione e messaggi](#stati-di-connessione-e-messaggi)
 - [Layout consigliato](#layout-consigliato)
 - [Cloud, LAN Only e comandi](#cloud-lan-only-e-comandi)
@@ -34,7 +35,7 @@ Le grafiche dei tasti sono disegnate in SVG dal plugin stesso: colori, testi e a
 
 1. Scarica `it.giuseppelupo.bambux1c.streamDeckPlugin` dalla pagina **Releases** del repository.
 2. Aprilo con un doppio clic: lo installa l'app Stream Deck.
-3. Nell'elenco azioni dell'app compare la categoria **Bambu X1 Carbon** con 8 azioni.
+3. Nell'elenco azioni dell'app compare la categoria **Bambu X1 Carbon** con 8 azioni per i tasti e 4 per le manopole dello Stream Deck +.
 
 Requisiti: app Stream Deck 7.1 o successiva, macOS 12 o successivo.
 
@@ -140,6 +141,81 @@ Mostra il profilo di velocità attivo con barre colorate. **Pressione:** passa a
 
 Annulla la stampa in corso. Per evitare incidenti serve **tenere premuto il tasto per 2 secondi**: mentre lo tieni compare "TIENI PREMUTO", e se lo rilasci prima compare "ANNULLATO" e la stampa prosegue. Senza una stampa attiva il tasto è spento.
 
+## Le manopole (Stream Deck +)
+
+Sullo Stream Deck + ci sono 4 azioni pensate per le manopole. Ognuna usa l'intero display sopra la manopola (200×100 px) e funziona in tre modi: **girando**, **premendo** la manopola e **toccando** il display.
+
+Le manopole che cambiano un'impostazione della stampante non agiscono subito. Girando scegli il valore, che compare con una **barra arancione "PREMI PER APPLICARE"**. Il valore viene inviato solo quando premi la manopola o tocchi il display. Se non confermi entro 6 secondi, la scelta si annulla da sola. In questo modo una rotazione involontaria non cambia nulla.
+
+<p align="center">
+  <img src="docs/img/layout-plus.png" width="640" alt="Layout consigliato su Stream Deck +">
+</p>
+
+### 9. Stato (manopola)
+
+| Avanzamento | Temperature | AMS | Lavoro |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/manopole/stato-avanzamento.png" width="200" alt="Avanzamento"> | <img src="docs/img/manopole/stato-temperature.png" width="200" alt="Temperature"> | <img src="docs/img/manopole/stato-ams.png" width="200" alt="AMS"> | <img src="docs/img/manopole/stato-lavoro.png" width="200" alt="Lavoro"> |
+
+Un cruscotto completo in un solo display, con quattro viste: avanzamento (percentuale, tempo residuo, ora di fine e barra), le tre temperature con i rispettivi obiettivi, i quattro slot AMS con il colore reale e il residuo, il nome del lavoro con lo strato attuale. I puntini in basso indicano la vista attiva.
+
+| Gesto | Effetto |
+|---|---|
+| Girare | Vista precedente o successiva |
+| Toccare il display | Vista successiva |
+| Premere | Aggiorna tutti i dati dalla stampante |
+
+Solo lettura: funziona anche con la stampante collegata al cloud.
+
+### 10. Velocità (manopola)
+
+| Profilo attuale | Nuovo profilo da confermare |
+|:---:|:---:|
+| <img src="docs/img/manopole/velocita.png" width="200" alt="Velocità"> | <img src="docs/img/manopole/velocita-scelta.png" width="200" alt="Scelta"> |
+
+| Gesto | Effetto |
+|---|---|
+| Girare | Sceglie il profilo: Silenziosa, Standard, Sport, Ludicrous (in alto a destra resta indicato quello attuale) |
+| Premere o toccare | Applica il profilo scelto |
+
+Funziona solo durante una stampa. Senza una stampa attiva compare "NESSUNA STAMPA".
+
+### 11. Temperatura (manopola)
+
+| Ugello | Nuovo obiettivo del piatto da confermare |
+|:---:|:---:|
+| <img src="docs/img/manopole/temperatura-ugello.png" width="200" alt="Ugello"> | <img src="docs/img/manopole/temperatura-piatto-scelta.png" width="200" alt="Piatto"> |
+
+Regola la temperatura obiettivo dell'**ugello** (fino a 300°) o del **piatto** (fino a 110°): l'elemento si sceglie nel pannello impostazioni. Il display mostra la temperatura attuale, la barra di riscaldamento e l'obiettivo.
+
+| Gesto | Effetto |
+|---|---|
+| Girare | Obiettivo ±5° |
+| Girare tenendo premuta la manopola | Regolazione fine ±1° |
+| Premere e rilasciare (senza girare) o toccare | Applica l'obiettivo |
+| Portare l'obiettivo a 0 | Spegne il riscaldamento |
+
+Utile per preriscaldare il piatto prima di una stampa o per ritoccare l'ugello durante un test. Il comando inviato è G-code standard (`M104` per l'ugello, `M140` per il piatto).
+
+### 12. Ventole (manopola)
+
+| Ventola del pezzo | Nuova velocità da confermare |
+|:---:|:---:|
+| <img src="docs/img/manopole/ventola-pezzo.png" width="200" alt="Ventola pezzo"> | <img src="docs/img/manopole/ventola-camera-scelta.png" width="200" alt="Ventola camera"> |
+
+Controlla una delle tre ventole della X1C, da scegliere nel pannello impostazioni: **raffreddamento pezzo**, **ausiliaria** (quella laterale grande) oppure **camera** (estrazione posteriore).
+
+| Gesto | Effetto |
+|---|---|
+| Girare | Velocità ±10% |
+| Premere o toccare | Applica la velocità |
+
+Durante una stampa il G-code del lavoro può reimpostare le ventole al cambio di strato: la manopola mostra sempre la velocità reale riportata dalla stampante.
+
+### Messaggi sulle manopole
+
+Dopo la conferma il display mostra per un attimo **APPLICATO** in verde, oppure **RIFIUTATO**, **NESSUNA RISPOSTA** o **OFFLINE** in rosso insieme al segnale di avviso di Stream Deck. Velocità, temperatura e ventole sono comandi: valgono le stesse regole su cloud e LAN Only descritte più sotto.
+
 ## Stati di connessione e messaggi
 
 Tutti i tasti mostrano lo stato del collegamento finché non arrivano i dati dalla stampante:
@@ -165,6 +241,8 @@ Il modo più comodo è raccogliere tutti i tasti in una **cartella** di Stream D
 | 2 | Temperatura ugello, piatto e camera, Velocità, Pausa / Riprendi |
 | 3 | AMS slot 1, 2, 3 e 4, Stop stampa (in basso a destra, lontano dagli altri comandi) |
 
+Sullo **Stream Deck +** (immagine nella sezione delle manopole) gli 8 tasti ospitano Stato stampa, Avvisi, Luce, Pausa, tre slot AMS e Stop, mentre le quattro manopole sono Stato, Velocità, Temperatura ugello e Ventola del pezzo.
+
 ## Cloud, LAN Only e comandi
 
 Con i firmware attuali la X1 Carbon richiede un'autorizzazione Bambu per i comandi inviati da software di terze parti, a meno che non sia in modalità **LAN Only** con **Developer Mode** attiva (che però scollega la stampante dal cloud e da Bambu Handy).
@@ -173,7 +251,7 @@ Con i firmware attuali la X1 Carbon richiede un'autorizzazione Bambu per i coman
 |---|---|---|
 | Lettura di stato, temperature, AMS e avvisi | Sì | Sì |
 | Notifica di fine stampa | Sì | Sì |
-| Luce, pausa, velocità, stop | Possono essere rifiutati | Sì |
+| Luce, pausa, velocità, stop, temperature, ventole | Possono essere rifiutati | Sì |
 
 Il plugin non cambia nessuna impostazione della stampante: se un comando viene rifiutato, il tasto lo segnala e la stampa non subisce modifiche.
 
@@ -194,6 +272,7 @@ npx esbuild tools/docs.ts --bundle --platform=node --format=esm --supported:deco
 node /tmp/docs.mjs                    # SVG di ogni tasto in docs/img/tasti
 # converti gli SVG in PNG (es. con ImageMagick), poi:
 python3 tools/layout.py               # docs/img/layout.png
+python3 tools/layout_plus.py          # docs/img/layout-plus.png
 ```
 
 Struttura del codice:
@@ -203,7 +282,8 @@ Struttura del codice:
 | `src/printer.ts` | Connessione MQTT, fusione degli aggiornamenti, comandi e rilevamento di fine stampa |
 | `src/render.ts` | Grafica SVG dei tasti (anelli, barre, testi adattivi, colori) |
 | `src/actions/base.ts` | Base comune: tasti visibili, ridisegno solo se cambia, messaggi temporanei |
-| `src/actions/index.ts` | Le 8 azioni |
+| `src/actions/index.ts` | Le 8 azioni per i tasti |
+| `src/actions/dials.ts` | Le 4 azioni per le manopole dello Stream Deck + |
 | `src/plugin.ts` | Avvio, impostazioni globali, stato nel pannello, notifiche macOS |
 | `build.mjs` | Bundle con esbuild e generazione dei pannelli impostazioni |
 
