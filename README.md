@@ -1,47 +1,210 @@
-# Plugin Stream Deck per Bambu Lab X1 Carbon
+<p align="center">
+  <img src="icone/X1C-controlli.png" width="128" alt="Icona X1C">
+</p>
 
-![Anteprima dei tasti](tools/preview/anteprima.png)
+<h1 align="center">Bambu X1 Carbon per Stream Deck</h1>
 
-Plugin per Stream Deck (SDK Elgato v3, macOS) che legge lo stato della X1 Carbon tramite il canale MQTT locale della stampante (porta 8883, TLS, utente `bblp`, codice di accesso LAN). La stampante può restare collegata al cloud Bambu: il monitoraggio funziona comunque.
+<p align="center">
+Un plugin per Elgato Stream Deck che porta sui tasti lo stato della stampante Bambu Lab X1 Carbon: avanzamento, tempi, temperature, filamenti AMS, avvisi e comandi rapidi.<br>
+Comunica direttamente con la stampante in rete locale, senza passare dal cloud.
+</p>
 
-## Tasti
+<p align="center">
+  <img src="docs/img/layout.png" width="720" alt="Layout consigliato su Stream Deck a 15 tasti">
+</p>
 
-| Tasto | Cosa mostra | Pressione |
-|---|---|---|
-| Stato stampa | Anello di avanzamento, stato, percentuale, tempo residuo, ora di fine o strato | Cambia vista |
-| Temperatura | Ugello, piatto o camera, con obiettivo e barra | Aggiorna i dati |
-| Slot AMS | Colore reale, materiale, residuo, slot in uso (anche bobina esterna) | Aggiorna i dati |
-| Avvisi | Numero di avvisi HMS ed errori, con codice del primo | Aggiorna i dati |
-| Luce camera | Stato della luce | Accende o spegne |
-| Pausa / Riprendi | Pausa durante la stampa, play quando è in pausa | Pausa o ripresa |
-| Velocità | Profilo attuale (Silenziosa, Standard, Sport, Ludicrous) | Profilo successivo |
-| Stop stampa | Pulsante rosso attivo solo durante una stampa | Annulla tenendo premuto 2 secondi |
+## Indice
 
-I comandi (luce, pausa, velocità, stop) con il cloud attivo possono essere rifiutati dal firmware, che richiede l'autorizzazione di Bambu: in quel caso il tasto mostra "RIFIUTATO" o "NESSUNA RISPOSTA" e non succede nulla. Funzionano sempre in modalità LAN Only con Developer Mode.
+- [Come funziona](#come-funziona)
+- [Installazione](#installazione)
+- [Configurazione](#configurazione)
+- [I tasti, uno per uno](#i-tasti-uno-per-uno)
+- [Stati di connessione e messaggi](#stati-di-connessione-e-messaggi)
+- [Layout consigliato](#layout-consigliato)
+- [Cloud, LAN Only e comandi](#cloud-lan-only-e-comandi)
+- [Sviluppo](#sviluppo)
 
-A fine stampa arriva una notifica di macOS (disattivabile nel pannello impostazioni).
+## Come funziona
+
+La X1 Carbon espone un canale MQTT locale cifrato (porta 8883, TLS, utente `bblp`, password uguale al codice di accesso LAN). Il plugin apre **una sola connessione** condivisa da tutti i tasti, chiede alla stampante lo stato completo e poi riceve gli aggiornamenti incrementali circa una volta al secondo. Ogni tasto viene ridisegnato solo quando il suo contenuto cambia davvero.
+
+Le grafiche dei tasti sono disegnate in SVG dal plugin stesso: colori, testi e anelli di avanzamento rispecchiano i dati reali della stampante, compreso il colore esatto di ogni bobina nell'AMS.
 
 ## Installazione
 
-Scarica `it.giuseppelupo.bambux1c.streamDeckPlugin` dalla sezione Releases e aprilo con un doppio clic: lo installa l'app Stream Deck (versione 7.1 o successiva, macOS 12 o successivo).
+1. Scarica `it.giuseppelupo.bambux1c.streamDeckPlugin` dalla pagina **Releases** del repository.
+2. Aprilo con un doppio clic: lo installa l'app Stream Deck.
+3. Nell'elenco azioni dell'app compare la categoria **Bambu X1 Carbon** con 8 azioni.
+
+Requisiti: app Stream Deck 7.1 o successiva, macOS 12 o successivo.
 
 ## Configurazione
 
-Nel pannello impostazioni di un qualsiasi tasto, sezione "Connessione alla stampante": indirizzo IP, numero di serie e codice di accesso LAN (dal display della stampante). Valgono per tutti i tasti. Sono salvati nelle impostazioni globali di Stream Deck sul Mac e non finiscono mai nel repository.
+Trascina un'azione qualsiasi su un tasto e apri il pannello impostazioni sotto. Nella sezione **Connessione alla stampante** inserisci:
 
-L'IP della stampante si può scoprire anche dal Mac ascoltando l'annuncio che la stampante invia sulla porta UDP 2021. Conviene riservarlo sul router (DHCP), perché se cambia il plugin non trova più la stampante.
+| Campo | Dove trovarlo |
+|---|---|
+| Indirizzo IP | Display della stampante, Impostazioni, scheda Rete. In alternativa si scopre dal Mac ascoltando l'annuncio che la stampante invia sulla porta UDP 2021. |
+| Numero di serie | Display della stampante (Impostazioni, Generale, Device Info) oppure Bambu Studio, scheda Device, sezione Update. Inizia con `00M`. |
+| Codice di accesso | Display della stampante, Impostazioni, scheda Rete. 8 caratteri, cambia dopo un ripristino di fabbrica. |
+| Notifiche | Se attivo, a fine stampa arriva una notifica di macOS con suono (Glass se riuscita, Basso se fallita). |
 
-Per un pulsante cartella che apre la pagina dei controlli c'è l'icona `icone/X1C-controlli.png`.
+Questi dati valgono per **tutti i tasti**: basta inserirli una volta. La riga **Stato** del pannello diventa verde con la scritta "Connessa" quando il collegamento riesce. I dati restano nelle impostazioni di Stream Deck sul Mac e non finiscono mai nel repository.
+
+> Consiglio: riserva l'indirizzo IP della stampante nelle impostazioni DHCP del router. Se l'IP cambia dopo una riaccensione, il plugin non trova più la stampante.
+
+## I tasti, uno per uno
+
+### 1. Stato stampa
+
+Il tasto principale: un anello che si riempie con l'avanzamento, colorato in base allo stato, con il valore grande al centro.
+
+| Percentuale | Tempo residuo | Ora di fine | Strato |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/tasti/stato-percentuale.png" width="96" alt="Percentuale"> | <img src="docs/img/tasti/stato-residuo.png" width="96" alt="Tempo residuo"> | <img src="docs/img/tasti/stato-ora-fine.png" width="96" alt="Ora di fine"> | <img src="docs/img/tasti/stato-strato.png" width="96" alt="Strato"> |
+| Avanzamento in % e tempo residuo sotto | Tempo che manca e ora di fine | Ora prevista di fine (anche "domani 08:15") | Strato attuale su strati totali |
+
+**Pressione:** passa alla vista successiva (percentuale, residuo, ora di fine, strato) e la ricorda. La vista iniziale si sceglie anche dal pannello impostazioni.
+
+Fuori dalla stampa il tasto cambia aspetto:
+
+| In pausa | Pronta | Finita | Fallita |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/tasti/stato-pausa.png" width="96" alt="In pausa"> | <img src="docs/img/tasti/stato-pronta.png" width="96" alt="Pronta"> | <img src="docs/img/tasti/stato-finita.png" width="96" alt="Finita"> | <img src="docs/img/tasti/stato-fallita.png" width="96" alt="Fallita"> |
+| Anello arancione | Stampante libera | Spunta blu e nome del lavoro | Croce rossa e nome del lavoro |
+
+Colori dell'anello: verde in stampa, arancione in preparazione o in pausa, blu a stampa finita, rosso se fallita.
+
+### 2. Temperatura
+
+| Ugello | Piatto in riscaldamento | Camera | Spento |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/tasti/temp-ugello.png" width="96" alt="Ugello"> | <img src="docs/img/tasti/temp-piatto-riscalda.png" width="96" alt="Piatto"> | <img src="docs/img/tasti/temp-camera.png" width="96" alt="Camera"> | <img src="docs/img/tasti/temp-spento.png" width="96" alt="Spento"> |
+| Verde: temperatura raggiunta | Arancione: sta scaldando | Blu: sensore della camera | Grigio: nessun obiettivo |
+
+Mostra la temperatura attuale, una barra proporzionale (fino a 300° per l'ugello, 110° per il piatto, 60° per la camera) e la temperatura obiettivo. Il sensore si sceglie nel pannello impostazioni: **Ugello**, **Piatto** o **Camera**. Per avere tutte e tre basta usare tre tasti.
+
+**Pressione:** chiede alla stampante un aggiornamento completo dei dati.
+
+### 3. Slot AMS
+
+| Slot pieno | Slot in uso | Slot vuoto | Bobina scura | Bobina esterna |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/img/tasti/ams-slot1.png" width="96" alt="Slot"> | <img src="docs/img/tasti/ams-slot2-in-uso.png" width="96" alt="In uso"> | <img src="docs/img/tasti/ams-slot3-vuoto.png" width="96" alt="Vuoto"> | <img src="docs/img/tasti/ams-slot4.png" width="96" alt="Scura"> | <img src="docs/img/tasti/ams-esterna.png" width="96" alt="Esterna"> |
+
+Il riquadro prende **il colore reale del filamento** caricato, con il tipo di materiale e la percentuale residua (se l'AMS la conosce). Il testo diventa nero o bianco in automatico per restare leggibile. Lo slot che sta stampando ha il bordo bianco e la scritta **IN USO**. Sotto compare il nome commerciale del filamento.
+
+Nel pannello impostazioni si sceglie **Unità AMS** (da 1 a 4, oppure **Bobina esterna**) e **Slot** (da 1 a 4). Con un AMS servono quattro tasti, uno per slot.
+
+**Pressione:** aggiorna i dati.
+
+### 4. Avvisi
+
+| Tutto a posto | Avvisi attivi |
+|:---:|:---:|
+| <img src="docs/img/tasti/avvisi-ok.png" width="96" alt="Nessun avviso"> | <img src="docs/img/tasti/avvisi-allarme.png" width="96" alt="Avvisi"> |
+
+Conta gli avvisi HMS della stampante (Health Management System) più un eventuale errore di stampa. Con avvisi attivi il tasto diventa rosso e mostra il codice del primo, nel formato usato dalla documentazione Bambu (`0700_8000_0002_0001`), da cercare sul wiki Bambu Lab.
+
+**Pressione:** aggiorna i dati.
+
+### 5. Luce camera
+
+| Accesa | Spenta |
+|:---:|:---:|
+| <img src="docs/img/tasti/luce-on.png" width="96" alt="Luce accesa"> | <img src="docs/img/tasti/luce-off.png" width="96" alt="Luce spenta"> |
+
+Mostra lo stato della luce interna della camera. **Pressione:** la accende o la spegne.
+
+### 6. Pausa / Riprendi
+
+| Durante la stampa | In pausa | Nessuna stampa |
+|:---:|:---:|:---:|
+| <img src="docs/img/tasti/pausa.png" width="96" alt="Pausa"> | <img src="docs/img/tasti/riprendi.png" width="96" alt="Riprendi"> | <img src="docs/img/tasti/pausa-disattivo.png" width="96" alt="Disattivo"> |
+
+Il tasto cambia funzione da solo. **Pressione:** mette in pausa la stampa in corso oppure la riprende. Senza una stampa attiva è grigio e non fa nulla.
+
+### 7. Velocità
+
+| Silenziosa | Standard | Sport | Ludicrous |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/tasti/velocita-silenziosa.png" width="96" alt="Silenziosa"> | <img src="docs/img/tasti/velocita-standard.png" width="96" alt="Standard"> | <img src="docs/img/tasti/velocita-sport.png" width="96" alt="Sport"> | <img src="docs/img/tasti/velocita-ludicrous.png" width="96" alt="Ludicrous"> |
+
+Mostra il profilo di velocità attivo con barre colorate. **Pressione:** passa al profilo successivo (dopo Ludicrous torna a Silenziosa). Funziona solo durante una stampa.
+
+### 8. Stop stampa
+
+| Attivo | Disattivo |
+|:---:|:---:|
+| <img src="docs/img/tasti/stop.png" width="96" alt="Stop"> | <img src="docs/img/tasti/stop-disattivo.png" width="96" alt="Disattivo"> |
+
+Annulla la stampa in corso. Per evitare incidenti serve **tenere premuto il tasto per 2 secondi**: mentre lo tieni compare "TIENI PREMUTO", e se lo rilasci prima compare "ANNULLATO" e la stampa prosegue. Senza una stampa attiva il tasto è spento.
+
+## Stati di connessione e messaggi
+
+Tutti i tasti mostrano lo stato del collegamento finché non arrivano i dati dalla stampante:
+
+| Da configurare | In connessione | Offline | Comando rifiutato |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/tasti/conn-configura.png" width="96" alt="Configura"> | <img src="docs/img/tasti/conn-connessione.png" width="96" alt="Connessione"> | <img src="docs/img/tasti/conn-offline.png" width="96" alt="Offline"> | <img src="docs/img/tasti/note-rifiutato.png" width="96" alt="Rifiutato"> |
+| Mancano IP, serie o codice | Collegamento in corso | Stampante spenta o non raggiungibile: nuovo tentativo ogni 5 secondi | La stampante non ha accettato il comando |
+
+Quando un comando riesce, Stream Deck mostra per un attimo la spunta verde sul tasto. Quando fallisce compare il triangolo, seguito per 3 secondi dal motivo: **RIFIUTATO**, **NESSUNA RISPOSTA** oppure **OFFLINE**.
+
+## Layout consigliato
+
+Il modo più comodo è raccogliere tutti i tasti in una **cartella** di Stream Deck, con l'icona `icone/X1C-controlli.png` sul tasto che la apre:
+
+1. Trascina l'azione **Crea cartella** (categoria Stream Deck) su un tasto della pagina principale.
+2. Trascina `icone/X1C-controlli.png` sull'immagine del tasto nel pannello impostazioni.
+3. Fai doppio clic sulla cartella e disponi i tasti come nell'immagine in cima a questa pagina.
+
+| Riga | Tasti |
+|---|---|
+| 1 | Indietro (creato dalla cartella), Stato stampa in percentuale, Stato stampa con ora di fine, Avvisi, Luce camera |
+| 2 | Temperatura ugello, piatto e camera, Velocità, Pausa / Riprendi |
+| 3 | AMS slot 1, 2, 3 e 4, Stop stampa (in basso a destra, lontano dagli altri comandi) |
+
+## Cloud, LAN Only e comandi
+
+Con i firmware attuali la X1 Carbon richiede un'autorizzazione Bambu per i comandi inviati da software di terze parti, a meno che non sia in modalità **LAN Only** con **Developer Mode** attiva (che però scollega la stampante dal cloud e da Bambu Handy).
+
+| Funzione | Stampante collegata al cloud | LAN Only + Developer Mode |
+|---|---|---|
+| Lettura di stato, temperature, AMS e avvisi | Sì | Sì |
+| Notifica di fine stampa | Sì | Sì |
+| Luce, pausa, velocità, stop | Possono essere rifiutati | Sì |
+
+Il plugin non cambia nessuna impostazione della stampante: se un comando viene rifiutato, il tasto lo segnala e la stampa non subisce modifiche.
 
 ## Sviluppo
 
-```
+```bash
 npm install
-npm run build        # bundle in it.giuseppelupo.bambux1c.sdPlugin/bin
-npm run pack         # valida e crea dist/it.giuseppelupo.bambux1c.streamDeckPlugin
-python3 tools/icons.py   # rigenera le icone PNG
+npm run build            # bundle in it.giuseppelupo.bambux1c.sdPlugin/bin
+npm run pack             # valida e crea dist/it.giuseppelupo.bambux1c.streamDeckPlugin
+python3 tools/icons.py   # rigenera le icone dell'elenco azioni e dei tasti predefiniti
 ```
 
-Anteprima dei tasti con dati simulati: `tools/preview/anteprima.png` (script `tools/preview.ts`).
+Rigenerare le immagini di questa documentazione:
 
-Struttura: `src/printer.ts` (connessione MQTT e stato), `src/render.ts` (grafica SVG dei tasti), `src/actions/` (le azioni), `build.mjs` (bundle e Property Inspector).
+```bash
+npx esbuild tools/docs.ts --bundle --platform=node --format=esm --supported:decorators=false --outfile=/tmp/docs.mjs \
+  --banner:js="import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);"
+node /tmp/docs.mjs                    # SVG di ogni tasto in docs/img/tasti
+# converti gli SVG in PNG (es. con ImageMagick), poi:
+python3 tools/layout.py               # docs/img/layout.png
+```
+
+Struttura del codice:
+
+| File | Contenuto |
+|---|---|
+| `src/printer.ts` | Connessione MQTT, fusione degli aggiornamenti, comandi e rilevamento di fine stampa |
+| `src/render.ts` | Grafica SVG dei tasti (anelli, barre, testi adattivi, colori) |
+| `src/actions/base.ts` | Base comune: tasti visibili, ridisegno solo se cambia, messaggi temporanei |
+| `src/actions/index.ts` | Le 8 azioni |
+| `src/plugin.ts` | Avvio, impostazioni globali, stato nel pannello, notifiche macOS |
+| `build.mjs` | Bundle con esbuild e generazione dei pannelli impostazioni |
+
+Sviluppato da Giuseppe Lupo con Claude (Anthropic).
