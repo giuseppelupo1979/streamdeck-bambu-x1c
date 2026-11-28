@@ -1,0 +1,7 @@
+node_modules/
+dist/
+logs/
+tools/_scarti/
+it.giuseppelupo.bambux1c.sdPlugin/bin/
+it.giuseppelupo.bambux1c.sdPlugin/logs/
+.DS_Store

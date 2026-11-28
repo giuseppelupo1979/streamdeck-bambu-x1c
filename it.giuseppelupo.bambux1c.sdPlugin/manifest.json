@@ -1,0 +1,156 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Bambu X1 Carbon",
+	"Version": "1.0.0.0",
+	"Author": "Giuseppe Lupo",
+	"Description": "Stato, temperature, AMS e comandi della stampante Bambu Lab X1 Carbon via MQTT locale.",
+	"UUID": "it.giuseppelupo.bambux1c",
+	"Category": "Bambu X1 Carbon",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"Actions": [
+		{
+			"Name": "Stato stampa",
+			"UUID": "it.giuseppelupo.bambux1c.status",
+			"Icon": "imgs/actions/status/icon",
+			"Tooltip": "Avanzamento, tempo residuo, ora di fine o strato. Premi per cambiare vista.",
+			"PropertyInspectorPath": "ui/status.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/status/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Temperatura",
+			"UUID": "it.giuseppelupo.bambux1c.temperature",
+			"Icon": "imgs/actions/temperature/icon",
+			"Tooltip": "Temperatura di ugello, piatto o camera.",
+			"PropertyInspectorPath": "ui/temperature.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/temperature/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Slot AMS",
+			"UUID": "it.giuseppelupo.bambux1c.ams",
+			"Icon": "imgs/actions/ams/icon",
+			"Tooltip": "Colore, materiale e quantità residua di uno slot AMS.",
+			"PropertyInspectorPath": "ui/ams.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/ams/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Luce camera",
+			"UUID": "it.giuseppelupo.bambux1c.light",
+			"Icon": "imgs/actions/light/icon",
+			"Tooltip": "Accende e spegne la luce della camera (richiede che la stampante accetti i comandi).",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/light/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Pausa / Riprendi",
+			"UUID": "it.giuseppelupo.bambux1c.pause",
+			"Icon": "imgs/actions/pause/icon",
+			"Tooltip": "Mette in pausa o riprende la stampa (richiede che la stampante accetti i comandi).",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/pause/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Stop stampa",
+			"UUID": "it.giuseppelupo.bambux1c.stop",
+			"Icon": "imgs/actions/stop/icon",
+			"Tooltip": "Annulla la stampa tenendo premuto per 2 secondi.",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/stop/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Velocità",
+			"UUID": "it.giuseppelupo.bambux1c.speed",
+			"Icon": "imgs/actions/speed/icon",
+			"Tooltip": "Mostra il profilo di velocità; premi per passare al successivo.",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/speed/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Avvisi",
+			"UUID": "it.giuseppelupo.bambux1c.alerts",
+			"Icon": "imgs/actions/alerts/icon",
+			"Tooltip": "Avvisi HMS ed errori della stampante.",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/alerts/key",
+					"ShowTitle": false
+				}
+			]
+		}
+	]
+}
