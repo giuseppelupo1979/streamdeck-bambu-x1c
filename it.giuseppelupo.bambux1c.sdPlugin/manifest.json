@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "Bambu X1 Carbon",
-	"Version": "1.1.0.0",
+	"Version": "1.1.1.0",
 	"Author": "Giuseppe Lupo",
 	"Description": "Stato, temperature, AMS e comandi della stampante Bambu Lab X1 Carbon via MQTT locale.",
 	"UUID": "it.giuseppelupo.bambux1c",

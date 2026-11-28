@@ -23,6 +23,7 @@ Comunica direttamente con la stampante in rete locale, senza passare dal cloud.
 - [Stati di connessione e messaggi](#stati-di-connessione-e-messaggi)
 - [Layout consigliato](#layout-consigliato)
 - [Cloud, LAN Only e comandi](#cloud-lan-only-e-comandi)
+- [Icone e immagini](#icone-e-immagini)
 - [Sviluppo](#sviluppo)
 
 ## Come funziona
@@ -255,6 +256,36 @@ Con i firmware attuali la X1 Carbon richiede un'autorizzazione Bambu per i coman
 
 Il plugin non cambia nessuna impostazione della stampante: se un comando viene rifiutato, il tasto lo segnala e la stampa non subisce modifiche.
 
+## Icone e immagini
+
+### Icone del plugin
+
+<p align="center"><img src="docs/img/icone-plugin.png" width="560" alt="Icone del plugin"></p>
+
+| Icona | Dove compare | File |
+|---|---|---|
+| Stampante X1C | Icona del plugin nell'app Stream Deck e nel pacchetto di installazione | `it.giuseppelupo.bambux1c.sdPlugin/imgs/plugin/marketplace.png` |
+| Stampante stilizzata | Accanto alla categoria **Bambu X1 Carbon** nell'elenco azioni | `it.giuseppelupo.bambux1c.sdPlugin/imgs/plugin/category-icon.png` |
+| Cartella X1C | Da usare sul tasto cartella che apre la pagina dei controlli | `icone/X1C-controlli.png` (sorgente modificabile in `icone/X1C-controlli.svg`) |
+
+### Icone delle azioni
+
+<p align="center"><img src="docs/img/icone-azioni.png" width="720" alt="Icone delle azioni"></p>
+
+Ogni azione ha due icone: quella piccola e monocromatica che compare nell'**elenco azioni** dell'app, e l'immagine **predefinita del tasto** (o della manopola), visibile solo per un istante prima che arrivino i dati della stampante. Da quel momento il plugin disegna il tasto in tempo reale, come nelle immagini delle sezioni precedenti.
+
+### Tutte le immagini
+
+| Cartella | Contenuto |
+|---|---|
+| `docs/img/tasti/` | Ogni tasto in tutti i suoi stati, in PNG e SVG |
+| `docs/img/manopole/` | I display delle manopole dello Stream Deck +, in PNG e SVG |
+| `docs/img/layout.png`, `docs/img/layout-plus.png` | Layout consigliati per Stream Deck a 15 tasti e Stream Deck + |
+| `docs/img/icone-*.png` | Le gallerie di icone di questa sezione |
+| `icone/` | Icona per il tasto cartella |
+
+Tutte le immagini dei tasti mostrano una stampa **simulata**: sono generate dal codice del plugin stesso, quindi corrispondono esattamente a ciò che appare sullo Stream Deck.
+
 ## Sviluppo
 
 ```bash
@@ -273,6 +304,7 @@ node /tmp/docs.mjs                    # SVG di ogni tasto in docs/img/tasti
 # converti gli SVG in PNG (es. con ImageMagick), poi:
 python3 tools/layout.py               # docs/img/layout.png
 python3 tools/layout_plus.py          # docs/img/layout-plus.png
+python3 tools/gallery.py              # docs/img/icone-azioni.png e icone-plugin.png
 ```
 
 Struttura del codice:
